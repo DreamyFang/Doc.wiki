@@ -1,4 +1,14 @@
+
+
+
+# Apache Flink
+* 是一个开源的流处理和批处理框架，可以实现快速、可靠、可扩展的大数据处理。
+
+
+
+
 # Kafka 介绍
+* kafka是一款分布式、支持分区的、多副本，基于zookeeper协调的分布式消息系统。最大的特性就是可以实时处理大量数据来满足需求。
 ## 名词
 * 消息：Kafka 中的数据单元被称为消息，也被称为记录，可以把它看作数据库表中某一行的记录。
 * 批次：为了提高效率， 消息会分批次写入 Kafka，批次就代指的是一组消息
@@ -35,6 +45,32 @@
 ## Kafka 系统架构
 * 一个典型的 Kafka 集群中包含若干Producer（可以是web前端产生的Page View，或者是服务器日志，系统CPU、Memory等），若干broker（Kafka支持水平扩展，一般broker数量越多，集群吞吐率越高），若干Consumer Group，以及一个Zookeeper集群。Kafka通过Zookeeper管理集群配置，选举leader，以及在Consumer Group发生变化时进行rebalance。Producer使用push模式将消息发布到broker，Consumer使用pull模式从broker订阅并消费消息。
 * ![image](https://github.com/DreamyFang/Doc/assets/166272256/61d8b1d5-3670-4ab9-a257-33c1cb9e2bfb)
+# Zookeeper简介
+* Zookeeper是一个开源的分布式协调服务，提供了一些基本的分布式服务，如[配置管理](https://so.csdn.net/so/search?q=%E9%85%8D%E7%BD%AE%E7%AE%A1%E7%90%86&spm=1001.2101.3001.7020)、分布式锁、分布式队列等。其主要作用是帮助分布式应用程序进行协调和管理，确保分布式环境下的数据一致性。
+# Hive入门
+## 什么是Hive
+* Hive：由Facebook开源用于解决海量结构化日志的数据统计。
+* Hive是基于Hadoop的一个数据仓库工具，可以将结构化的数据文件映射为一张表，并提供类SQL查询功能
+## Hive的优缺点
+1.2.1 优点
+操作接口采用类SQL语法，提供快速开发的能力（简单、容易上手）。
 
+避免了去写MapReduce，减少开发人员的学习成本。
 
+Hive的执行延迟比较高，因此Hive常用于数据分析，对实时性要求不高的场合。
 
+4)Hive优势在于处理大数据，对于处理小数据没有优势，因为Hive的执行延迟比较高。
+
+Hive支持用户自定义函数，用户可以根据自己的需求来实现自己的函数。
+1.2.2 缺点
+1．Hive的HQL表达能力有限
+
+（1）迭代式算法无法表达
+
+（2）数据挖掘方面不擅长
+
+2．Hive的效率比较低
+
+（1）Hive自动生成的MapReduce作业，通常情况下不够智能化
+
+（2）Hive调优比较困难，粒度较粗 
