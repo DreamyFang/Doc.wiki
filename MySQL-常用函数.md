@@ -59,3 +59,35 @@ FROM rank;
 <!--EndFragment-->
 </body>
 </html>
+# UNION与UNION ALL
+* 当使用 UNION 时，MySQL 会把结果集中重复的记录删掉，而使用 UNION ALL ，MySQL 会把所有的记录返回，且效率高于 UNION。
+# lag()和lead()
+* lag()和lead()这两个函数可以查询我们得到的结果集上下偏移相应行数的相应的结果
+* lag()函数：
+查询当前行向上偏移n行后的结果（直观上是总体下移n行）
+该函数有三个参数：第一个为待查询的列，第二个为向上偏移的行数，第三个为超出最上边界的默认值
+--查询向上偏移1位的年龄
+SELECT user_id,
+       user_age,
+       lag(user_age, 1, 0) over(ORDER BY user_id) RESULT
+FROM user_info;
+
+* lead()函数：
+
+查询当前行向下偏移n行后的结果
+
+该函数有三个参数：第一个为待查询的列，第二个为向下偏移的位数，第三个参数为超出最下边界时的默认值。
+--查询向下偏移2位的年龄
+SELECT user_id,
+       user_age,
+       lead(user_age, 2, 0) over(ORDER BY user_id)
+  FROM user_info;
+# GROUP_CONCAT
+* 将group by产生的同一个分组中的值连接起来，返回一个字符串结果。group_concat函数首先根据group by指定的列进行分组，将同一组的列显示出来，并且用分隔符分隔。由函数参数（字段名）决定要返回的列
+group_concat([distinct] 字段名 [order by 排序字段 asc/desc] [separator '分隔符'])
+ GROUP_CONCAT(DISTINCT product ORDER BY product SEPARATOR ',') AS products
+# MySQL中CONCAT函数
+将多个字符串连接成一个字符串 CONCAT(str1,str2,…) 
+CONCAT_WS(separator,str1,str2,...) 
+SELECT CONCAT_WS(',','张三','李四','王五');
+result> 张三,李四,王五
